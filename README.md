@@ -1,0 +1,1 @@
+# p5d-psv-jp-retail-zh-hant-fan-localization-patch
