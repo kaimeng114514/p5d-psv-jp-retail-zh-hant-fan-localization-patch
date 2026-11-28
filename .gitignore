@@ -1,0 +1,15 @@
+# 游戏本体/补丁产物（不提交）
+*.cpk
+*.bin
+*.elf
+*.fnt
+*.ctbl
+*.fagdec.*
+*.vpk
+*.zip
+*.7z
+*.png
+*.jpg
+__pycache__/
+*.pyc
+.venv/
