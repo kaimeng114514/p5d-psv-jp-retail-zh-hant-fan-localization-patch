@@ -91,3 +91,7 @@ tools/   鏋勫缓鑴氭湰锛圥ython/C锛?data/    瀛楃鈫掑瓧搴撴Ы�
 - 安装：三文件放入 `ux0:rePatch/PCSG01030/`（见 `docs/安装说明-最终版.txt`）
 - 已尝试「直接使用亚洲官方引擎」→ 系统层拒绝（c1-6703-6，跨区 SELF 授权限制，无插件可解）
 - 详见 `docs/21-final-playable.md`
+
+## 相关副项目：日版自动演奏金手指
+
+见 docs/31-autoplay-cheat.md，仓库：https://github.com/kaimeng114514/p5d-psv-jp-autoplay-vitacheat-codes
