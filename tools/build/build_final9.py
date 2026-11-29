@@ -243,16 +243,25 @@ def main():
         nr[6:6 + BSIZE] = out.tobytes()
         return nr
 
-    # delta measured offline: CN period centre y=13.5, JP period centre y=22.5 (bottom-left area)
-    delta = (0, 9)
-    print("punctuation shift delta:", delta)
+    # Shift the CJK punctuation glyphs at the slots the ENGINE actually maps them to
+    # (slot = index of the character in font.ctbl).  The official CN font draws 。，、． in the
+    # upper half of the cell; the Japanese font draws them at the bottom-left.  We align each
+    # glyph to the Japanese-font position of the same character.
     moved = 0
-    for ch in ("。",):
-        if ch in ocr_map:
-            s = int(ocr_map[ch][0])
-            if 0 <= s < len(recs):
-                recs[s] = shift_rec(recs[s], delta[0], delta[1])
-                moved += 1
+    for ch in ("。", "，", "、", "．"):
+        j = uni2idx.get(ord(ch))
+        if j is None or j >= len(recs) or j >= len(jp_recs):
+            continue
+        ctr_cn = bbox_center(recs[j])
+        ctr_jp = bbox_center(jp_recs[j])
+        if ctr_cn is None or ctr_jp is None:
+            continue
+        dx = int(round(ctr_jp[0] - ctr_cn[0]))
+        dy = int(round(ctr_jp[1] - ctr_cn[1]))
+        if dy or dx:
+            recs[j] = shift_rec(recs[j], dx, dy)
+            moved += 1
+            print("punct shifted", ch, "slot", j, "delta", (dx, dy))
     print("punctuation glyphs shifted:", moved)
 
     codes = make_encoder(parse_font(cnb)["dct"])
