@@ -176,14 +176,27 @@ def main():
             cb = enc.encode("utf-8"); pos = off; span = orig.find(b"\0", pos) - pos
         elif kind == "utf8_direct":
             cb = text.encode("utf-8"); pos = off; span = orig.find(b"\0", pos) - pos
-        elif kind == "utf8_search":
-            need = jp.encode("utf-8"); pos = orig.find(need)
-            if pos < 0: skipped += 1; continue
-            span = len(need); cb = enc.encode("utf-8")
-        elif kind == "cp932_search":
-            need = jp.encode("cp932"); pos = orig.find(need)
-            if pos < 0: skipped += 1; continue
-            span = len(need); cb = enc.encode("cp932", errors="replace")
+        elif kind in ("utf8_search", "cp932_search"):
+            need = jp.encode("utf-8") if kind == "utf8_search" else jp.encode("cp932")
+            cb = enc.encode("utf-8") if kind == "utf8_search" else enc.encode("cp932", errors="replace")
+            span = len(need)
+            starts = []
+            i = 0
+            while True:
+                i = orig.find(need, i)
+                if i < 0:
+                    break
+                starts.append(i); i += 1
+            if not starts:
+                skipped += 1
+                continue
+            if len(cb) <= span:
+                for pos in starts:
+                    elf[pos:pos + span] = cb + b"\0" * (span - len(cb))
+                applied += 1
+            else:
+                skipped += 1
+            continue
         else:
             continue
         if len(cb) <= span:
@@ -205,6 +218,43 @@ def main():
             recs[p] = bytearray(jp_recs[src])
         else:
             recs[p] = bytearray(recs[src])
+
+    # ---- punctuation vertical/left placement: shift official CN punctuation glyphs to the
+    # ---- bottom-left position used by the Japanese font (official CN font has them centred).
+    import numpy as _np
+    info_cn = parse_font(cnb)
+    W = 32; H = 32; BSIZE = W * H
+
+    def bbox_center(rec):
+        bm = _np.frombuffer(rec[6:6 + BSIZE], dtype=_np.uint8).reshape(H, W)
+        m = bm > 128
+        ys, xs = _np.where(m)
+        if len(xs) == 0:
+            return None
+        return ((xs.min() + xs.max()) / 2.0, (ys.min() + ys.max()) / 2.0)
+
+    def shift_rec(rec, dx, dy):
+        bm = _np.frombuffer(rec[6:6 + BSIZE], dtype=_np.uint8).reshape(H, W).copy()
+        out = _np.zeros_like(bm)
+        ys0 = max(0, dy); ys1 = min(H, H + dy)
+        xs0 = max(0, dx); xs1 = min(W, W + dx)
+        out[ys0:ys1, xs0:xs1] = bm[ys0 - dy:ys1 - dy, xs0 - dx:xs1 - dx]
+        nr = bytearray(rec)
+        nr[6:6 + BSIZE] = out.tobytes()
+        return nr
+
+    # delta measured offline: CN period centre y=13.5, JP period centre y=22.5 (bottom-left area)
+    delta = (0, 9)
+    print("punctuation shift delta:", delta)
+    moved = 0
+    for ch in ("。",):
+        if ch in ocr_map:
+            s = int(ocr_map[ch][0])
+            if 0 <= s < len(recs):
+                recs[s] = shift_rec(recs[s], delta[0], delta[1])
+                moved += 1
+    print("punctuation glyphs shifted:", moved)
+
     codes = make_encoder(parse_font(cnb)["dct"])
     bits, positions, total = encode_records(recs, codes)
     info = parse_font(cnb)
