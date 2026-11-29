@@ -1,58 +1,45 @@
-# Persona 5 Dancing Star Night — PS Vita JP Retail (PCSG01030) → Traditional Chinese Fan Localization Patch
+﻿# Persona 5 Dancing Star Night 鈥?PS Vita JP Retail (PCSG01030) 鈫?Traditional Chinese Fan Localization Patch
 
-把 **日版卡带**（PCSG01030，Persona 5 Dancing Star Night）的文本/UI 替换为 **繁体中文**（数据来源：港版中文 PCSH10109）的补丁工程。
-
-> 本仓库**不包含任何游戏本体数据**（无 data.cpk / vita.cpk / eboot.bin / 字体文件）。仓库内容为构建工具、逆向分析记录和字符映射表。所有补丁产物必须由使用者用自己的游戏数据在本地生成，仅供个人研究/自用。
-
-## 当前进度（2026-11）
-
-| 项目 | 状态 |
+鎶?**鏃ョ増鍗″甫**锛圥CSG01030锛孭ersona 5 Dancing Star Night锛夌殑鏂囨湰/UI 鏇挎崲涓?**绻佷綋涓枃**锛堟暟鎹潵婧愶細娓増涓枃 PCSH10109锛夌殑琛ヤ竵宸ョ▼銆?
+> 鏈粨搴?*涓嶅寘鍚换浣曟父鎴忔湰浣撴暟鎹?*锛堟棤 data.cpk / vita.cpk / eboot.bin / 瀛椾綋鏂囦欢锛夈€備粨搴撳唴瀹逛负鏋勫缓宸ュ叿銆侀€嗗悜鍒嗘瀽璁板綍鍜屽瓧绗︽槧灏勮〃銆傛墍鏈夎ˉ涓佷骇鐗╁繀椤荤敱浣跨敤鑰呯敤鑷繁鐨勬父鎴忔暟鎹湪鏈湴鐢熸垚锛屼粎渚涗釜浜虹爺绌?鑷敤銆?
+## 褰撳墠杩涘害锛?026-11锛?
+| 椤圭洰 | 鐘舵€?|
 |---|---|
-| 中文数据替换（剧情/菜单/教程/UI 贴图） | ✅ 可用：把港版中文文件合并进 `data.cpk`（约 2GB），经 rePatch 加载后剧情/菜单/教程均为中文 |
-| eboot 动态文字中文化（系统提示 + CONFIG 标签） | ✅ 已完成补丁与 SELF 重封装，实机确认生效（如「台詞語音」「訊息推進」） |
-| 字体槽位映射（重建 `font.ctbl`） | ✅ 已完成：141 个用字 → 唯一槽位，C 段仅改 268 项，逐字渲染复核 |
-| **小体积补丁（mod.cpk / patch CPK）** | ⚠️ 未完成：额外挂载的 CPK 不被查询（`docs/03`）；官方更新 patch CPK（patch1/2/3）机制已查清，并在 PC 上**成功离线解密**官方 patch2.cpk/eboot，但明文 patch2 替换在 3.6x 上无法被读取（`docs/07`） |
-| 官方更新与 PFS 解密工具链 | ✅ 已完成：pkg2zip + Vita3K psvpfsparser（native F00D）+ libzrif，离线解密更新 PKG 里的加密文件（`docs/07`） |
-| 交接文档 / 测试记录 | ✅ `docs/` |
+| 涓枃鏁版嵁鏇挎崲锛堝墽鎯?鑿滃崟/鏁欑▼/UI 璐村浘锛?| 鉁?鍙敤锛氭妸娓増涓枃鏂囦欢鍚堝苟杩?`data.cpk`锛堢害 2GB锛夛紝缁?rePatch 鍔犺浇鍚庡墽鎯?鑿滃崟/鏁欑▼鍧囦负涓枃 |
+| eboot 鍔ㄦ€佹枃瀛椾腑鏂囧寲锛堢郴缁熸彁绀?+ CONFIG 鏍囩锛?| 鉁?宸插畬鎴愯ˉ涓佷笌 SELF 閲嶅皝瑁咃紝瀹炴満纭鐢熸晥锛堝銆屽彴瑭炶獮闊炽€嶃€岃▕鎭帹閫层€嶏級 |
+| 瀛椾綋妲戒綅鏄犲皠锛堥噸寤?`font.ctbl`锛?| 鉁?宸插畬鎴愶細141 涓敤瀛?鈫?鍞竴妲戒綅锛孋 娈典粎鏀?268 椤癸紝閫愬瓧娓叉煋澶嶆牳 |
+| **灏忎綋绉ˉ涓侊紙mod.cpk / patch CPK锛?* | 鈿狅笍 鏈畬鎴愶細棰濆鎸傝浇鐨?CPK 涓嶈鏌ヨ锛坄docs/03`锛夛紱瀹樻柟鏇存柊 patch CPK锛坧atch1/2/3锛夋満鍒跺凡鏌ユ竻锛屽苟鍦?PC 涓?*鎴愬姛绂荤嚎瑙ｅ瘑**瀹樻柟 patch2.cpk/eboot锛屼絾鏄庢枃 patch2 鏇挎崲鍦?3.6x 涓婃棤娉曡璇诲彇锛坄docs/07`锛?|
+| 瀹樻柟鏇存柊涓?PFS 瑙ｅ瘑宸ュ叿閾?| 鉁?宸插畬鎴愶細pkg2zip + Vita3K psvpfsparser锛坣ative F00D锛? libzrif锛岀绾胯В瀵嗘洿鏂?PKG 閲岀殑鍔犲瘑鏂囦欢锛坄docs/07`锛?|
+| 浜ゆ帴鏂囨。 / 娴嬭瘯璁板綍 | 鉁?`docs/` |
 
-## 为什么补丁是 ~2GB
+## 涓轰粈涔堣ˉ涓佹槸 ~2GB
 
-P5D 把全部资源放在单个 `data.cpk`（1.79GB，10,151 个文件，8,561 个已 CRILAYLA 压缩）里，游戏只认自己的 `data.cpk` / `vita.cpk` 两个 CPK 槽位。要让中文文本/字体/UI 生效，唯一可行方式是整体替换 `data.cpk`（合并港版中文文件）。同类 Vita 汉化补丁（如《迷宫旅人》英文移植 1.38GiB、Steins;Gate Elite 汉化因体积过大只发完整包）也是同样情况。
-
-## 仓库内容
+P5D 鎶婂叏閮ㄨ祫婧愭斁鍦ㄥ崟涓?`data.cpk`锛?.79GB锛?0,151 涓枃浠讹紝8,561 涓凡 CRILAYLA 鍘嬬缉锛夐噷锛屾父鎴忓彧璁よ嚜宸辩殑 `data.cpk` / `vita.cpk` 涓や釜 CPK 妲戒綅銆傝璁╀腑鏂囨枃鏈?瀛椾綋/UI 鐢熸晥锛屽敮涓€鍙鏂瑰紡鏄暣浣撴浛鎹?`data.cpk`锛堝悎骞舵腐鐗堜腑鏂囨枃浠讹級銆傚悓绫?Vita 姹夊寲琛ヤ竵锛堝銆婅糠瀹梾浜恒€嬭嫳鏂囩Щ妞?1.38GiB銆丼teins;Gate Elite 姹夊寲鍥犱綋绉繃澶у彧鍙戝畬鏁村寘锛変篃鏄悓鏍锋儏鍐点€?
+## 浠撳簱鍐呭
 
 ```
-docs/    逆向与构建技术文档（字体映射、eboot 补丁、mod.cpk 实验、CPK 格式、测试日志）
-tools/   构建脚本（Python/C）
-data/    字符→字库槽位映射表（JSON，141 字）
+docs/    閫嗗悜涓庢瀯寤烘妧鏈枃妗ｏ紙瀛椾綋鏄犲皠銆乪boot 琛ヤ竵銆乵od.cpk 瀹為獙銆丆PK 鏍煎紡銆佹祴璇曟棩蹇楋級
+tools/   鏋勫缓鑴氭湰锛圥ython/C锛?data/    瀛楃鈫掑瓧搴撴Ы浣嶆槧灏勮〃锛圝SON锛?41 瀛楋級
 ```
 
-## 构建流程（概览）
+## 鏋勫缓娴佺▼锛堟瑙堬級
 
-1. 从自己的游戏/卡带导出 `data.cpk`、`vita.cpk`，用 FAGDec 导出解密 eboot（`eboot.fagdec.elf` + `self_auth.bin`）。
-2. 用港版中文数据（自己的 PCSH10109 副本）提取 `c_` 前缀文件与 `c_font_p5.fnt`。
-3. `tools/build_cn_ctbl2.py`/`build_final.py`：识别中文字库槽位，重建 `font.ctbl`（C 段：槽位→Unicode）。
-4. `tools/build_cpk_final.py`：把替换文件追加进 `data.cpk` 并就地改写 TOC 行（不改变 TOC 大小）。
-5. `tools/patch_jp_messages.py`：给日版 eboot 打中文文本补丁（25 条 Shift-JIS 系统提示 + 24 条 UTF-8 设置标签），并用 `p5d_inject` 等价算法重封装成可加载的 SELF。
-6. 用 rePatch 加载：`ux0:rePatch/PCSG01030/{data/data.cpk, eboot.bin, self_auth.bin}`。
+1. 浠庤嚜宸辩殑娓告垙/鍗″甫瀵煎嚭 `data.cpk`銆乣vita.cpk`锛岀敤 FAGDec 瀵煎嚭瑙ｅ瘑 eboot锛坄eboot.fagdec.elf` + `self_auth.bin`锛夈€?2. 鐢ㄦ腐鐗堜腑鏂囨暟鎹紙鑷繁鐨?PCSH10109 鍓湰锛夋彁鍙?`c_` 鍓嶇紑鏂囦欢涓?`c_font_p5.fnt`銆?3. `tools/build_cn_ctbl2.py`/`build_final.py`锛氳瘑鍒腑鏂囧瓧搴撴Ы浣嶏紝閲嶅缓 `font.ctbl`锛圕 娈碉細妲戒綅鈫扷nicode锛夈€?4. `tools/build_cpk_final.py`锛氭妸鏇挎崲鏂囦欢杩藉姞杩?`data.cpk` 骞跺氨鍦版敼鍐?TOC 琛岋紙涓嶆敼鍙?TOC 澶у皬锛夈€?5. `tools/patch_jp_messages.py`锛氱粰鏃ョ増 eboot 鎵撲腑鏂囨枃鏈ˉ涓侊紙25 鏉?Shift-JIS 绯荤粺鎻愮ず + 24 鏉?UTF-8 璁剧疆鏍囩锛夛紝骞剁敤 `p5d_inject` 绛変环绠楁硶閲嶅皝瑁呮垚鍙姞杞界殑 SELF銆?6. 鐢?rePatch 鍔犺浇锛歚ux0:rePatch/PCSG01030/{data/data.cpk, eboot.bin, self_auth.bin}`銆?
+缁嗚妭瑙?`docs/`銆?
+## 宸茬煡缁撹锛堢粰鍚庢潵鑰咃級
 
-细节见 `docs/`。
-
-## 已知结论（给后来者）
-
-- 数据文本编码是 **字库槽位号**（PersonaEncoding 变体），动态文字（eboot 内 UTF-8 字符串）经 `font.ctbl` C 段映射到槽位；日/中字库槽位顺序不同，必须重建 C 段，否则两者不能共存。
-- eboot 替换需 rePatch reLoaded + nonpdrm + 0syscall6；解密 SELF 用 `p5d_inject` 等价方式重打包，需同时提供 `self_auth.bin`。
-- **额外挂载 CPK（mod.cpk）不可行**：挂载调用成功（异步状态 2），但即使放入损坏字体作为探针，游戏也完全不读其内容；把已存在的 `vita.cpk` 槽位替换为小 CPK 会让游戏卡死（说明游戏只从自己注册的槽位读数据）。详见 `docs/03`。
-- **日版官方更新（1.02/1.03）暴露了 `patch1.cpk`/`patch2.cpk`/`patch3.cpk` 补丁槽位**：patch2 是官方 day-one 更新内容（1.02 与 1.03 完全相同），1.03 增加了 patch3。更新文件是 PFS 文件级加密的，可用 `pkg2zip` + Vita3K 版 `psvpfsparser`（native F00D）离线解密；解密后的 `patch2.cpk` 为普通 CPK（100 个文件、ID 0..99）。
-- 把官方 patch2 内容与我们的 305 个中文文件合并成 41MB 的 `patch2.cpk` 并放入 `ux0:rePatch/PCSG01030/data/patch2.cpk`，在 rePatch reLoaded v2.1 与 Redux0 v3.0 下均卡死——>3.60 环境下补丁目录文件走 PFS 解密层，明文替换不被接受。详见 `docs/07`。
-- 若要做“下载体积小”的补丁：目前只能做**设备端安装器**（下载 ~30MB，在 Vita 上用卡带原版 data.cpk 现场合成 2GB 补丁）。
-
+- 鏁版嵁鏂囨湰缂栫爜鏄?**瀛楀簱妲戒綅鍙?*锛圥ersonaEncoding 鍙樹綋锛夛紝鍔ㄦ€佹枃瀛楋紙eboot 鍐?UTF-8 瀛楃涓诧級缁?`font.ctbl` C 娈垫槧灏勫埌妲戒綅锛涙棩/涓瓧搴撴Ы浣嶉『搴忎笉鍚岋紝蹇呴』閲嶅缓 C 娈碉紝鍚﹀垯涓よ€呬笉鑳藉叡瀛樸€?- eboot 鏇挎崲闇€ rePatch reLoaded + nonpdrm + 0syscall6锛涜В瀵?SELF 鐢?`p5d_inject` 绛変环鏂瑰紡閲嶆墦鍖咃紝闇€鍚屾椂鎻愪緵 `self_auth.bin`銆?- **棰濆鎸傝浇 CPK锛坢od.cpk锛変笉鍙**锛氭寕杞借皟鐢ㄦ垚鍔燂紙寮傛鐘舵€?2锛夛紝浣嗗嵆浣挎斁鍏ユ崯鍧忓瓧浣撲綔涓烘帰閽堬紝娓告垙涔熷畬鍏ㄤ笉璇诲叾鍐呭锛涙妸宸插瓨鍦ㄧ殑 `vita.cpk` 妲戒綅鏇挎崲涓哄皬 CPK 浼氳娓告垙鍗℃锛堣鏄庢父鎴忓彧浠庤嚜宸辨敞鍐岀殑妲戒綅璇绘暟鎹級銆傝瑙?`docs/03`銆?- **鏃ョ増瀹樻柟鏇存柊锛?.02/1.03锛夋毚闇蹭簡 `patch1.cpk`/`patch2.cpk`/`patch3.cpk` 琛ヤ竵妲戒綅**锛歱atch2 鏄畼鏂?day-one 鏇存柊鍐呭锛?.02 涓?1.03 瀹屽叏鐩稿悓锛夛紝1.03 澧炲姞浜?patch3銆傛洿鏂版枃浠舵槸 PFS 鏂囦欢绾у姞瀵嗙殑锛屽彲鐢?`pkg2zip` + Vita3K 鐗?`psvpfsparser`锛坣ative F00D锛夌绾胯В瀵嗭紱瑙ｅ瘑鍚庣殑 `patch2.cpk` 涓烘櫘閫?CPK锛?00 涓枃浠躲€両D 0..99锛夈€?- 鎶婂畼鏂?patch2 鍐呭涓庢垜浠殑 305 涓腑鏂囨枃浠跺悎骞舵垚 41MB 鐨?`patch2.cpk` 骞舵斁鍏?`ux0:rePatch/PCSG01030/data/patch2.cpk`锛屽湪 rePatch reLoaded v2.1 涓?Redux0 v3.0 涓嬪潎鍗℃鈥斺€?3.60 鐜涓嬭ˉ涓佺洰褰曟枃浠惰蛋 PFS 瑙ｅ瘑灞傦紝鏄庢枃鏇挎崲涓嶈鎺ュ彈銆傝瑙?`docs/07`銆?- 鑻ヨ鍋氣€滀笅杞戒綋绉皬鈥濈殑琛ヤ竵锛氱洰鍓嶅彧鑳藉仛**璁惧绔畨瑁呭櫒**锛堜笅杞?~30MB锛屽湪 Vita 涓婄敤鍗″甫鍘熺増 data.cpk 鐜板満鍚堟垚 2GB 琛ヤ竵锛夈€?
 ## Roadmap
 
-- [ ] 真·小补丁：用 PC 端 FAGDec 把解密后的 1.02/1.03 更新 eboot（明文 SELF）转成 ELF，修改其挂载表（增加 mod.cpk 或调整 patch2 优先级），用 self_auth 重打包 SELF —— 目前最有希望的小补丁路线（见 `docs/07` 第 6 节）
-- [ ] 完善 CONFIG 菜单未翻译标签（如「ゲーム全般」「自動メッセージ送り」帮助文本）
-- [ ] 提供设备端 VPK 安装器（小下载，本地合成 data.cpk）
+- [ ] 鐪熉峰皬琛ヤ竵锛氱敤 PC 绔?FAGDec 鎶婅В瀵嗗悗鐨?1.02/1.03 鏇存柊 eboot锛堟槑鏂?SELF锛夎浆鎴?ELF锛屼慨鏀瑰叾鎸傝浇琛紙澧炲姞 mod.cpk 鎴栬皟鏁?patch2 浼樺厛绾э級锛岀敤 self_auth 閲嶆墦鍖?SELF 鈥斺€?鐩墠鏈€鏈夊笇鏈涚殑灏忚ˉ涓佽矾绾匡紙瑙?`docs/07` 绗?6 鑺傦級
+- [ ] 瀹屽杽 CONFIG 鑿滃崟鏈炕璇戞爣绛撅紙濡傘€屻偛銉笺儬鍏ㄨ埇銆嶃€岃嚜鍕曘儭銉冦偦銉笺偢閫併倞銆嶅府鍔╂枃鏈級
+- [ ] 鎻愪緵璁惧绔?VPK 瀹夎鍣紙灏忎笅杞斤紝鏈湴鍚堟垚 data.cpk锛?
+## 鍏嶈矗澹版槑
 
-## 免责声明
+浠呬緵涓汉瀛︿範銆佺爺绌朵笌鑷敤銆傝浣跨敤鑷繁鍚堟硶鎷ユ湁鐨勬父鎴忔暟鎹€傜姝㈠垎鍙戜换浣曟父鎴忔湰浣撴枃浠躲€?
+## 2026-11-29 下午补充：patch CPK 槽位实验
 
-仅供个人学习、研究与自用。请使用自己合法拥有的游戏数据。禁止分发任何游戏本体文件。
+- 官方更新（1.02/1.03）的补丁 CPK 槽位方法已验证可行：**小体积** patch3.cpk（<1MB，如官方 shader 或仅 font.ctbl）可正常启动；
+- 通过 patch3 覆盖 ont_p5.fnt（**即使是与官方逐字节相同的日版字库**）、或合并中文内容（≥1.7MB）都会卡死；
+- 高度怀疑 patch3 槽位的 cpk 体积上限/工作缓冲区限制（阈值在 0.85MB~1.67MB 之间），详见 docs/08-patch-cpk-slot-experiments.md；
+- 社区参考：DeathChaos 的 P3D/P5D 日版本地化移植同样使用 update cpk 槽位（ShrineFox 2020 新闻）；Amicitia Wiki 旧版写明用 rePatch Redux0 覆盖原文件。
