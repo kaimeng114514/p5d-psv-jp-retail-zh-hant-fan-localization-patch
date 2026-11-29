@@ -73,3 +73,12 @@ tools/   鏋勫缓鑴氭湰锛圥ython/C锛?data/    瀛楃鈫掑瓧搴撴Ы�
 - 教程页标题等图片文字仍日文（官方中文版同样保留）；
 - 安装说明见 docs/17-安装说明.md；
 - 构建入口：	ools/build/build_all3.py（需要 modcpk_build 中间产物与 FAGDec 解密文件，见 docs/）。
+
+## 2026-11-29 最终定稿（v7，官方基线）
+
+- 之前版本为了汉化 eboot 动态字符串而修改字库排布，导致官方中文数据文本错字（用户实测）；
+- 最终方案：**不改字库、不改 eboot**，直接使用官方亚洲版（PCSH10109）繁中数据文件：
+  - eboot.bin = 日版 1.03 官方原版
+  - patch2.cpk = 官方 patch2 + 305 个官方繁中数据 + 原始字库
+- 详见 docs/18-official-baseline-final.md；
+- 安装：三个文件放入 ux0:rePatch/PCSG01030/，卸载删除即可。
