@@ -43,3 +43,14 @@ tools/   鏋勫缓鑴氭湰锛圥ython/C锛?data/    瀛楃鈫掑瓧搴撴Ы�
 - 通过 patch3 覆盖 ont_p5.fnt（**即使是与官方逐字节相同的日版字库**）、或合并中文内容（≥1.7MB）都会卡死；
 - 高度怀疑 patch3 槽位的 cpk 体积上限/工作缓冲区限制（阈值在 0.85MB~1.67MB 之间），详见 docs/08-patch-cpk-slot-experiments.md；
 - 社区参考：DeathChaos 的 P3D/P5D 日版本地化移植同样使用 update cpk 槽位（ShrineFox 2020 新闻）；Amicitia Wiki 旧版写明用 rePatch Redux0 覆盖原文件。
+
+## 2026-11-29 晚补充：patch CPK 槽位问题已定位
+
+通过 patch2/patch3 两个槽位共 15 组对照实验（见 docs/09-cpk-slot-conclusions.md）确认：
+
+- **rePatch 覆盖官方补丁 CPK 的方法本身可用**：官方内容重建的 patch2（19.12MB）/patch3（0.79MB）均正常启动；patch2 + 1.1MB 随机填充也正常 → 体积/文件数不是问题；
+- **唯一触发点：CPK 中出现 pp_system/font/font_p5.fnt 条目就必卡死**，与字库内容（连逐字节相同的日版字库也卡）、槽位（patch2/patch3）、大小都无关；
+- ont.ctbl 单独覆盖正常；
+- 字库本身结构正常（日/中均为 3886 个 32×32 字形，0x18–0x304 区域逐字节相同）。
+
+下一步候选：给补丁 CPK 加 ID 表（字库 ID 对齐 data.cpk 的 34）/ 字库条目改名 / 直接修改更新版 eboot 的加载逻辑。
