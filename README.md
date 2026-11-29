@@ -82,3 +82,12 @@ tools/   鏋勫缓鑴氭湰锛圥ython/C锛?data/    瀛楃鈫掑瓧搴撴Ы�
   - patch2.cpk = 官方 patch2 + 305 个官方繁中数据 + 原始字库
 - 详见 docs/18-official-baseline-final.md；
 - 安装：三个文件放入 ux0:rePatch/PCSG01030/，卸载删除即可。
+
+## 2026-11-29 最终可玩版（v8）
+
+- 成品：`dist/eboot.bin`(3.04MB) + `dist/self_auth.bin`(144B) + `dist/patch2.cpk`(44.01MB)
+- 效果：官方中文数据 100% 官方（亚洲版 PCSH10109 数据文件）+ eboot 动态字符串 539 条汉化
+- 未汉化：156 条含生僻字字符串保留日文；个别字形受官方字库限制
+- 安装：三文件放入 `ux0:rePatch/PCSG01030/`（见 `docs/安装说明-最终版.txt`）
+- 已尝试「直接使用亚洲官方引擎」→ 系统层拒绝（c1-6703-6，跨区 SELF 授权限制，无插件可解）
+- 详见 `docs/21-final-playable.md`
