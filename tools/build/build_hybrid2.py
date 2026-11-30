@@ -108,8 +108,11 @@ def collect_entries():
                 entries.append((int(p[0], 16), "utf8", p[2], None))
     for line in io.open(T + r"\items_translated.tsv", encoding="utf-8").read().splitlines():
         p = line.split("\t")
-        if len(p) >= 4:
-            entries.append((int(p[0], 16), "utf8_direct", p[3], None))
+        if len(p) >= 3:
+            # use the intended Chinese text (col 3); let the builder encode it with the CURRENT
+            # font map.  col 4 was a stale pre-encoded string produced by an older/incorrect map,
+            # which is why costume names showed wrong glyphs in game.
+            entries.append((int(p[0], 16), "utf8", p[2], None))
     return entries
 
 

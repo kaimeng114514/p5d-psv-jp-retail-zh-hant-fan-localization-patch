@@ -110,6 +110,42 @@ def main():
     recs = [bytearray(cn_raw[i * bpg:(i + 1) * bpg]) for i in range(len(cn_raw) // bpg)]
     assigned = {}
     unresolved = []
+
+    # --- external glyphs: characters that the official CN font does not contain (or contains
+    # --- with a very different style) are rendered from a Windows Traditional Chinese font and
+    # --- written into a spare slot ourselves.  This fixes costume names like 獵/繃/緞/衩.
+    try:
+        EXTERNAL_CHARS = json.load(io.open(T + r"\ext_glyphs.json", encoding="utf-8"))
+    except Exception:
+        EXTERNAL_CHARS = ["獵", "繃", "緞", "衩"]
+    ext_font = ImageFont.truetype(r"C:\Windows\Fonts\msjhbd.ttc", 34, index=0)
+
+    def render_external(ch):
+        img = Image.new("L", (40, 40), 0)
+        ImageDraw.Draw(img).text((2, -2), ch, font=ext_font, fill=255)
+        arr = np.asarray(img) > 128
+        ys, xs = np.where(arr)
+        if len(xs) == 0:
+            return np.zeros((32, 32), np.uint8)
+        box = arr[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
+        h, w = box.shape
+        sc = min(30.0 / w, 30.0 / h)
+        nw, nh = max(1, int(round(w * sc))), max(1, int(round(h * sc)))
+        out = Image.new("L", (32, 32), 0)
+        out.paste(Image.fromarray((box * 255).astype(np.uint8)).resize((nw, nh)),
+                  (16 - nw // 2, 16 - nh // 2))
+        return (np.asarray(out) > 128).astype(np.uint8) * 255
+
+    for ch in EXTERNAL_CHARS:
+        try:
+            p = next(it)
+        except StopIteration:
+            break
+        bitmap = render_external(ch)
+        recs[p] = bytearray(recs[p][:6]) + bytearray(bitmap.tobytes())
+        inv[ch] = chr(C[p])
+        used.add(p)
+
     for ch0 in sorted(needed):
         ch = ch0
         if ch in inv:
