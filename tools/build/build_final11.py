@@ -84,6 +84,8 @@ def main():
     texts = []
     for e in entries:
         t = e[2]
+        # '|' in the translation tables marks an explicit line break
+        t = t.replace("|", "\n")
         for k, v in VARIANT.items():
             if len(k) > 1:
                 t = t.replace(k, v)
