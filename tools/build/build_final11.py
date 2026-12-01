@@ -129,11 +129,12 @@ def main():
             return np.zeros((32, 32), np.uint8)
         box = arr[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
         h, w = box.shape
-        sc = min(30.0 / w, 30.0 / h)
+        # match official CN font metrics: ink ~26x26 inside 32px cell, ymin~1 => centre y~14
+        sc = min(26.0 / w, 26.0 / h)
         nw, nh = max(1, int(round(w * sc))), max(1, int(round(h * sc)))
         out = Image.new("L", (32, 32), 0)
         out.paste(Image.fromarray((box * 255).astype(np.uint8)).resize((nw, nh)),
-                  (16 - nw // 2, 16 - nh // 2))
+                  (16 - nw // 2, 14 - nh // 2))
         return (np.asarray(out) > 128).astype(np.uint8) * 255
 
     # header of a real full-width CJK glyph; blank spare slots carry a zero-width header
