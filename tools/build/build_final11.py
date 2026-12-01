@@ -136,13 +136,17 @@ def main():
                   (16 - nw // 2, 16 - nh // 2))
         return (np.asarray(out) > 128).astype(np.uint8) * 255
 
+    # header of a real full-width CJK glyph; blank spare slots carry a zero-width header
+    # which makes the renderer drop the glyph, so copy a real header for drawn glyphs
+    EXT_HDR = bytes(recs[1066][:6]) if len(recs) > 1066 else bytes.fromhex("03011a190002")
+
     for ch in EXTERNAL_CHARS:
         try:
             p = next(it)
         except StopIteration:
             break
         bitmap = render_external(ch)
-        recs[p] = bytearray(recs[p][:6]) + bytearray(bitmap.tobytes())
+        recs[p] = bytearray(EXT_HDR) + bytearray(bitmap.tobytes())
         inv[ch] = chr(C[p])
         used.add(p)
 
