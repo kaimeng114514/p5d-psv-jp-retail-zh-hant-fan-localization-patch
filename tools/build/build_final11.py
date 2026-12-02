@@ -185,7 +185,8 @@ def main():
     json.dump({"inv": inv, "assigned": {k: list(v) for k, v in assigned.items()}},
               io.open(T + r"\final7_map.json", "w", encoding="utf-8"), ensure_ascii=False)
 
-    PUNCT = set("。、，．！？…‥「」『』（）【】〈〉《》・：；～ー♪")
+    PUNCT = set("。、，．！？…‥「」『』（）【】〈〉《》：；～ー♪")
+    FORCE_MAP = set("・")
 
     def encode(text):
         out = []; miss = []
@@ -194,6 +195,9 @@ def main():
             ch = VARIANT.get(ch, ch)
             if ch in PUNCT:
                 out.append(ch)
+                continue
+            if ch in FORCE_MAP and ch in inv:
+                out.append(inv[ch])
                 continue
             if bh.is_cjk(ch):
                 if ch in inv:
