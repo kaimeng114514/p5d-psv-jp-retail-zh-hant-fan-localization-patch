@@ -249,6 +249,16 @@ def main():
             elf[pos:pos + span] = cb + b"\0" * (span - len(cb)); applied += 1
         else:
             skipped += 1
+    # 手动条目：译文比原串长，但原槽位后面还有空余字节（下一个字符串起点之前的 NUL 填充）
+    for moff, mtext in ((0x2F3254, "長鼻子服裝"),):
+        menc, mmiss = encode(mtext)
+        if mmiss:
+            continue
+        mcb = menc.encode("utf-8")
+        if len(mcb) > 0 and orig[moff + len(mcb)] == 0:
+            elf[moff:moff + len(mcb)] = mcb
+            elf[moff + len(mcb)] = 0
+            applied += 1
     print("applied", applied, "skipped", skipped, "skipped chars:", "".join(sorted(skipped_chars)))
     open(OUT_ELF, "wb").write(bytes(elf))
     out = P.build_self(open(T + r"\nps\fagdec103\eboot.bin", "rb").read(), bytes(elf))
