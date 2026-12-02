@@ -2,6 +2,10 @@
 
 《Persona 5 Dancing in Starlight》**日版卡带（PCSG01030，官方更新 1.03）** 的繁体中文汉化补丁工程。
 
+## 致谢
+
+- **fumi**（抖音：<https://m.douyin.com/share/user/MS4wLjABAAAAm4FfPdXRVCW3Mt-mXUtrnIxoRttsSizvzUcJ7FKq5bb14sSHoIte5NkwN5_bXRoS>）—— 为本项目提供了友情赞助。
+
 ## 说明
 
 - **补丁成品请直接下载 Releases**（见下方链接），无需自己构建。
