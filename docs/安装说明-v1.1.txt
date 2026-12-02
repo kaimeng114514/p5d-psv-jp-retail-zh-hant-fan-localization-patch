@@ -1,0 +1,53 @@
+﻿============================================================
+ Persona 5 Dancing in Starlight 日版卡带（PCSG01030）
+ 繁体中文汉化补丁 —— v1.1（2026-12-02）
+============================================================
+
+【适用环境】
+  * PS Vita 日版卡带 PCSG01030（Persona 5 Dancing in Starlight）
+  * 已安装官方更新 1.03
+  * 已破解（HENkaku / taiHEN）
+  * 已安装 rePatch reLoaded 插件（repatch_ex.skprx）
+
+【版本】
+  v1.1（最终发布版）
+
+【文件清单（共 3 个文件）】
+  eboot.bin      3,182,670 字节
+  self_auth.bin  144 字节
+  patch2.cpk     46,157,320 字节（含字体，约 44 MB）
+
+  SHA-256：
+  eboot.bin      66472F79426BCF235E7435FCC8DF912E1BE815EAA404635B57CD8F60283CC1C4
+  patch2.cpk     0A25E16359CBD32853B5375F3A97C10A889ED3D1E6DEE4D367345C370E3718A4
+
+【安装步骤】
+  1) eboot.bin      ->  ux0:rePatch/PCSG01030/eboot.bin
+  2) self_auth.bin  ->  ux0:rePatch/PCSG01030/self_auth.bin
+  3) patch2.cpk     ->  ux0:rePatch/PCSG01030/data/patch2.cpk
+
+  复制完成后直接启动游戏即可。
+
+【卸载 / 恢复日文】
+  删除以下 3 个文件（或删除整个 ux0:rePatch/PCSG01030 目录）：
+      ux0:rePatch/PCSG01030/eboot.bin
+      ux0:rePatch/PCSG01030/self_auth.bin
+      ux0:rePatch/PCSG01030/data/patch2.cpk
+
+【内容说明】
+  * 剧情、对话、菜单、教程、CONFIG、UI 均使用官方亚洲版（PCSH10109）繁体中文数据，
+    与官方中文版保持一致。
+  * 角色名、房间名、服装 / 发型 / 眼镜 / 饰品等名称全部汉化。
+  * 字形尽量使用官方繁体中文字形；官方字体中不存在的字采用异体字或近似写法。
+  * 官方中文数据本身保留的少量日文，本补丁不另行改动。
+
+【注意事项】
+  * 不修改存档，可随时卸载恢复原版。
+  * 建议先备份存档：ux0:user/00/savedata/PCSG01030
+  * 首次启动稍慢属正常现象。
+  * 修改 eboot / patch2 后必须完全重启游戏才能生效。
+
+【技术说明】
+  本补丁 = 官方 1.03 明文 eboot 重建 + rePatch 覆盖 patch2.cpk
+  （官方中文数据 + 定制中文字库，不替换 2GB 的 data.cpk，体积约 44 MB）
+============================================================
