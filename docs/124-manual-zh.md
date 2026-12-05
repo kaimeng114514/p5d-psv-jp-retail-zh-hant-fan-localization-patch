@@ -12,7 +12,7 @@ LiveArea 覆盖项之一）。说明书必须放在 **rePatch** 目录，放到 
 ux0:/rePatch/PCSG01030/sce_sys/manual/001.png ... 030.png
 ```
 
-- 游戏卡带原版页面不受影响，删除该目录即可回退
+- 游戏卡带原版页面不受影响
 - 不要放 `param.sfo` 等其它 sce_sys 文件
 
 ## 步骤
