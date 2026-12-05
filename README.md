@@ -58,17 +58,6 @@ tools/   构建脚本（Python / C）
 data/    字符→字库槽位映射表（JSON）
 ```
 
-## 构建流程（概要）
-
-> 如果只是安装补丁，请直接使用 Releases 成品；以下流程仅供想自行构建/研究者参考。
-
-1. 从自己的游戏导出 `data.cpk`、`vita.cpk`，用 FAGDec 导出解密 eboot（`eboot.fagdec.elf` + `self_auth.bin`）。
-2. 从港版中文数据（PCSH10109）提取 `c_` 前缀文件与 `c_font_p5.fnt`。
-3. `tools/build_cn_ctbl2.py` / `tools/build_final11.py`：重建 `font.ctbl`（槽位→Unicode）、字体、eboot 文本、patch2。
-4. 用 rePatch 加载：`ux0:rePatch/PCSG01030/{eboot.bin, self_auth.bin, data/patch2.cpk}`。
-
-细节见 `docs/`（含字体加载逆向、CPK 槽位实验、官方基线方案等记录）。
-
 ## 说明
 
 - 仅供个人研究与自用；请使用自己合法拥有的游戏数据。
