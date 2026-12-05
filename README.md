@@ -79,4 +79,18 @@ data/    字符→字库槽位映射表（JSON）
 日版卡带的电子说明书也可以换成港版官方繁中页面（含自定义贡献人员首页）。
 做法见 [docs/124-manual-zh.md](docs/124-manual-zh.md)，增页脚本在 `tools/make_manual_credits_page.py`，
 自制首页见 `manual/001.png`。
+## 汉化覆盖范围一览
+
+完整列表见 [docs/136-coverage.md](docs/136-coverage.md)，主要包括：
+
+- 剧情 / 对话（COMMU）、主菜单与各种 UI
+- 教程（TUTORIAL，含官方中文演示资源）
+- 模式说明弹窗、确认框 / 提示框
+- 角色名、房间名、服装 / 发型 / 眼镜 / 饰品名称、DLC 文本
+- 电子说明书繁中替换（可选组件）
+- 字体优先使用官方繁中字形
+
+![文字说明弹窗示例](docs/images/coverage-popup.jpg)
+
+> 未覆盖：本体 `data.cpk` 内的预渲染图片（如版权警告「ご注意」）与极少量官方保留日文。
 
