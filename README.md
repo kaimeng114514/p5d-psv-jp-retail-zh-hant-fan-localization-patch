@@ -11,6 +11,18 @@
 - 本补丁按「现状」提供，不对兼容性、稳定性作任何保证；因使用本补丁造成的任何损失（包括但不限于存档损坏、设备异常），作者不承担责任。
 - 使用本补丁即视为同意以上条款；如不同意，请勿下载或使用。
 
+## 许可协议
+
+本仓库的**代码、文档、翻译文本与字符映射数据**采用 **PolyForm Noncommercial License 1.0.0**：
+
+- 允许：个人学习、研究、修改与分享（仅限非商业用途）
+- 禁止：任何形式的商业使用，包括倒卖、付费转载、捆绑销售、用于收费服务或产品等
+- 转载或分发时，请保留本许可协议与出处
+
+游戏本体及官方素材（角色、文本、图像、音乐等）的版权归 SEGA、ATLUS、Sony Interactive Entertainment 等原权利人所有，不在本许可范围内。
+
+许可全文见 [LICENSE](LICENSE)。
+
 ## 致谢
 
 - **fumi**（抖音：<https://m.douyin.com/share/user/MS4wLjABAAAAm4FfPdXRVCW3Mt-mXUtrnIxoRttsSizvzUcJ7FKq5bb14sSHoIte5NkwN5_bXRoS>）—— 为本项目提供了友情赞助。
