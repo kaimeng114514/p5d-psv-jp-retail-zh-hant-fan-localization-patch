@@ -32,6 +32,10 @@
 
 ![UI 操作提示示例](images/ui-buttons.png)
 
+### 电子说明书繁中替换
+
+![繁中说明书页面示例](images/manual-page.jpg)
+
 ### 教程文字说明弹窗（模式说明 / 提示框一类）
 
 ![教程文字说明弹窗示例](images/coverage-popup.jpg)
