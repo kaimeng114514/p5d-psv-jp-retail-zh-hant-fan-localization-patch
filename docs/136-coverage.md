@@ -24,9 +24,11 @@
 
 ![教程界面示例](images/tutorial-page.jpg)
 
-### 主菜单与各种 UI
+### 主菜单
 
 ![主菜单示例](images/main-menu.jpg)
+
+### UI 操作提示
 
 ![UI 操作提示示例](images/ui-buttons.png)
 
