@@ -87,8 +87,11 @@ data/    字符→字库槽位映射表（JSON）
 
 ![剧情对话示例](docs/images/commu-dialog.jpg)
 
+- **教程（TUTORIAL，含官方中文演示资源）**（下图为教程界面示例）：
+
+![教程界面示例](docs/images/tutorial-page.jpg)
+
 - 主菜单与各种 UI
-- 教程（TUTORIAL，含官方中文演示资源）
 - 角色名、房间名、服装 / 发型 / 眼镜 / 饰品名称、DLC 文本
 - 电子说明书繁中替换（可选组件）
 - 字体优先使用官方繁中字形
