@@ -1,4 +1,4 @@
-# 电子说明书繁中化（可选组件）
+# 电子说明书繁中化（已内置）
 
 日版卡带的电子说明书是 `sce_sys/manual/` 下的 PNG 页面（960×544，29 页）。
 亚洲版（PCSH10109）自带官方繁中说明书页面，可以替换成繁中。
@@ -19,7 +19,7 @@ ux0:/rePatch/PCSG01030/sce_sys/manual/001.png ... 030.png
 
 1. 从亚洲版游戏数据中取出官方繁中说明书页面 29 张（`sce_sys/manual/001.png`～`029.png`；
    `09/` 子目录是韩文，不要用）
-2. （可选）在开头加入自定义贡献页：本仓库提供了 `tools/make_manual_credits_page.py`
+2. （如需）在开头加入自定义贡献页：本仓库提供了 `tools/make_manual_credits_page.py`
    生成 960×544 的 `001.png`
 3. 若加页：原 29 页顺延为 `002.png`～`030.png`
 4. 全部上传到 `ux0:/rePatch/PCSG01030/sce_sys/manual/`
