@@ -27,13 +27,6 @@
 
 - **fumi**（抖音：<https://m.douyin.com/share/user/MS4wLjABAAAAm4FfPdXRVCW3Mt-mXUtrnIxoRttsSizvzUcJ7FKq5bb14sSHoIte5NkwN5_bXRoS>）—— 为本项目提供了友情赞助。
 
-## 下载
-
-最新发布版：**v1.2**
-
-- Releases：<https://github.com/kaimeng114514/p5d-psv-jp-retail-zh-hant-fan-localization-patch/releases>
-- 压缩包：`P5D_zh-hant_patch_v1.2.zip`
-
 ## 安装
 
 需要：已破解（HENkaku / taiHEN）+ rePatch reLoaded（`repatch_ex.skprx`）+ 官方更新 1.03。
