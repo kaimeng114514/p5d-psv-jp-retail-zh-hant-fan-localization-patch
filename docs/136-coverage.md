@@ -24,6 +24,12 @@
 
 ![教程界面示例](images/tutorial-page.jpg)
 
+### 主菜单与各种 UI
+
+![主菜单示例](images/main-menu.jpg)
+
+![UI 操作提示示例](images/ui-buttons.png)
+
 ### 教程文字说明弹窗（模式说明 / 提示框一类）
 
 ![教程文字说明弹窗示例](images/coverage-popup.jpg)
