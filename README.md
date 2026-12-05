@@ -91,9 +91,11 @@ data/    字符→字库槽位映射表（JSON）
 
 ![教程界面示例](docs/images/tutorial-page.jpg)
 
-- **主菜单与各种 UI**（下图为标题界面与 UI 操作提示示例）：
+- **主菜单**（下图为标题界面示例）：
 
 ![主菜单示例](docs/images/main-menu.jpg)
+
+- **UI 操作提示**（下图为操作提示条示例）：
 
 ![UI 操作提示示例](docs/images/ui-buttons.png)
 
