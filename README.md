@@ -90,7 +90,9 @@ data/    字符→字库槽位映射表（JSON）
 - 电子说明书繁中替换（可选组件）
 - 字体优先使用官方繁中字形
 
-![文字说明弹窗示例](docs/images/coverage-popup.jpg)
+上图为教程（TUTORIAL）中的文字说明弹窗。
+
+![教程文字说明弹窗示例](docs/images/coverage-popup.jpg)
 
 > 未覆盖：本体 `data.cpk` 内的预渲染图片（如版权警告「ご注意」）与极少量官方保留日文。
 
