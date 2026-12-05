@@ -2,11 +2,7 @@
 
 《Persona 5 Dancing in Starlight》**日版卡带（PCSG01030，官方更新 1.03）** 的繁体中文汉化补丁工程。
 
-## 致谢
-
-- **fumi**（抖音：<https://m.douyin.com/share/user/MS4wLjABAAAAm4FfPdXRVCW3Mt-mXUtrnIxoRttsSizvzUcJ7FKq5bb14sSHoIte5NkwN5_bXRoS>）—— 为本项目提供了友情赞助。
-
-## 说明
+## 免责声明
 
 - **补丁成品请直接下载 Releases**（见下方链接），无需自己构建。
 - 本仓库是补丁的**工程源码**：构建脚本、逆向分析文档、字符映射表与版本说明；
@@ -15,26 +11,38 @@
   不包含、也不需要分发游戏本体；使用前请自备日版游戏卡带与官方更新。
 - 补丁字形/文本数据来源于官方亚洲版（PCSH10109）中文数据，仅供个人研究与自用。
 
+## 致谢
+
+- **fumi**（抖音：<https://m.douyin.com/share/user/MS4wLjABAAAAm4FfPdXRVCW3Mt-mXUtrnIxoRttsSizvzUcJ7FKq5bb14sSHoIte5NkwN5_bXRoS>）—— 为本项目提供了友情赞助。
+
 ## 下载
 
-最新发布版：**v1.0**
+最新发布版：**v1.2**
 
 - Releases：<https://github.com/kaimeng114514/p5d-psv-jp-retail-zh-hant-fan-localization-patch/releases>
-- 压缩包：`P5D_zh-hant_patch_v1.0.zip`
+- 压缩包：`P5D_zh-hant_patch_v1.2.zip`
 
 ## 安装
 
 需要：已破解（HENkaku / taiHEN）+ rePatch reLoaded（`repatch_ex.skprx`）+ 官方更新 1.03。
 
-把压缩包内 3 个文件复制到：
+解压发布包后，把 `PCSG01030` 文件夹整体复制（拖拽）到：
 
-| 文件 | 目标路径 |
-|---|---|
-| `eboot.bin` | `ux0:/rePatch/PCSG01030/eboot.bin` |
-| `self_auth.bin` | `ux0:/rePatch/PCSG01030/self_auth.bin` |
-| `patch2.cpk` | `ux0:/rePatch/PCSG01030/data/patch2.cpk` |
+```
+ux0:/rePatch/
+```
 
-卸载：删除以上文件（或整个 `ux0:/rePatch/PCSG01030` 目录）即恢复日文。
+完成后目录结构应为：
+
+```
+ux0:/rePatch/PCSG01030/
+├── eboot.bin
+├── self_auth.bin
+├── data/patch2.cpk
+└── sce_sys/manual/001.png ～ 030.png
+```
+
+安装完成后启动游戏即可（首次启动稍慢属正常）。
 
 ## 内容
 
