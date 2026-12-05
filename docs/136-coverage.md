@@ -20,6 +20,10 @@
 
 ![剧情对话示例](images/commu-dialog.jpg)
 
+### 教程（TUTORIAL，含官方中文演示资源）
+
+![教程界面示例](images/tutorial-page.jpg)
+
 ### 教程文字说明弹窗（模式说明 / 提示框一类）
 
 ![教程文字说明弹窗示例](images/coverage-popup.jpg)
